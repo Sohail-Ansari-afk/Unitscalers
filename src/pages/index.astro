@@ -1,0 +1,374 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import WorkflowPreview from '../components/WorkflowPreview.astro';
+import DemoWalkthrough from '../components/DemoWalkthrough.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { getBookingHref, isExternalBooking } from '../config/site';
+
+const bookingHref = getBookingHref();
+const externalBooking = isExternalBooking();
+
+const problems = [
+  {
+    label: 'Missed calls on site',
+    text: 'A customer calls while you’re on a job. Nobody answers, so they ring someone else.',
+  },
+  {
+    label: 'Unfollowed quotes',
+    text: 'A quote goes out. Nobody follows up.',
+  },
+  {
+    label: 'Scattered schedules',
+    text: 'The schedule lives in a notebook, a spreadsheet and someone’s head.',
+  },
+  {
+    label: 'Delayed invoices',
+    text: 'The job is done, but the invoice waits until the weekend.',
+  },
+] as const;
+
+const capabilities = [
+  {
+    title: 'Enquiries',
+    description: 'Every lead captured in one place, with an instant reply.',
+  },
+  {
+    title: 'Quotes',
+    description: 'Create and send them from your phone, with automatic follow-ups.',
+  },
+  {
+    title: 'Scheduling',
+    description: 'Everyone sees who is going where, and when.',
+  },
+  {
+    title: 'Job updates',
+    description: 'Photos and notes from site, with no chasing calls.',
+  },
+  {
+    title: 'Invoicing',
+    description: 'Send the invoice when the job ends, with polite payment reminders.',
+  },
+] as const;
+
+const steps = [
+  {
+    step: '01',
+    title: 'Tell us the headache.',
+    description: 'A 20-minute call about how your week really runs.',
+  },
+  {
+    step: '02',
+    title: 'See the plan.',
+    description: 'We send a fixed price and a timeline before any work starts.',
+  },
+  {
+    step: '03',
+    title: 'Try it early.',
+    description: 'You test a working version and tell us what to change.',
+  },
+  {
+    step: '04',
+    title: 'Go live.',
+    description: 'We set it up, show your team and stay on to support it.',
+  },
+] as const;
+
+const caseStudyFields = [
+  {
+    label: 'What we built',
+    value: 'A custom swimming pool management system.',
+    isQuote: false,
+  },
+  {
+    label: 'After',
+    value: 'Saved 48+ hours and increased revenue by 2x.',
+    isQuote: false,
+  },
+  {
+    label: 'In their words',
+    value: '“We are very pleased with the software and will give you new projects in the upcoming future as well.”',
+    isQuote: true,
+  },
+] as const;
+
+const comparisonRows = [
+  {
+    feature: 'Built around your workflow',
+    custom: 'Matches the way your team already works',
+    generic: 'Your business bends to fit the software',
+  },
+  {
+    feature: 'What you pay for',
+    custom: 'Start with the one feature that hurts most',
+    generic: 'Pay for bloated features you never use',
+  },
+  {
+    feature: 'Spreadsheets & workarounds',
+    custom: 'Replaces notebooks and extra sheets',
+    generic: 'Often still juggling spreadsheets alongside it',
+  },
+  {
+    feature: 'Honest fit advice',
+    custom: 'If a ready-made tool suits you better, we say so',
+    generic: 'One-size-fits-all sales pitch',
+  },
+] as const;
+---
+
+<Layout
+  title="UnitScalers | Less admin. More paid jobs."
+  description="We build simple web and mobile apps for plumbing, HVAC, electrical, cleaning and landscaping firms. Quotes, follow-ups, scheduling and invoices handled."
+>
+  <!-- Hero -->
+  <section class="bg-canvas pt-16 pb-20 tablet:pt-24 tablet:pb-24 px-5 tablet:px-[30px]">
+    <div class="max-w-[1199px] mx-auto">
+      <div class="max-w-[900px] mx-auto text-center">
+        <div class="inline-flex items-center gap-2 rounded-pill bg-surface-1 border border-hairline px-3.5 py-1.5 type-caption text-ink-muted mb-7">
+          Apps for plumbing, HVAC, electrical, cleaning &amp; landscaping firms
+        </div>
+
+        <h1 class="type-display-xxl text-ink mb-7">
+          Less admin.<br />More paid jobs.
+        </h1>
+
+        <p class="type-body-lg text-ink-muted max-w-[650px] mx-auto mb-9 leading-relaxed">
+          We build simple web and mobile apps for plumbing, HVAC, electrical, cleaning and landscaping firms. They handle the quotes, follow-ups, scheduling and invoices that eat your evenings.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
+          <Button href={bookingHref} external={externalBooking} variant="primary">
+            Book a free 20-minute call
+          </Button>
+          <Button href="#what-we-build" variant="secondary">
+            See what we build
+          </Button>
+        </div>
+
+        <p class="type-caption text-ink-muted">
+          No tech knowledge needed. Already built for businesses in India.
+        </p>
+      </div>
+
+      <div class="mt-14 tablet:mt-16">
+        <WorkflowPreview />
+      </div>
+    </div>
+  </section>
+
+  <!-- The problem -->
+  <section id="the-problem" class="bg-canvas py-20 tablet:py-24 px-5 tablet:px-[30px] border-t border-hairline-soft">
+    <div class="max-w-[1199px] mx-auto">
+      <div class="max-w-[760px] mb-12 tablet:mb-14">
+        <p class="type-caption text-ink-muted mb-3">The problem</p>
+        <h2 class="type-display-xl text-ink">
+          You didn’t start your business to chase paperwork.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 tablet:grid-cols-2 gap-4 tablet:gap-5">
+        {problems.map((problem, index) => (
+          <div class="bg-surface-1 rounded-xl p-6 tablet:p-7 border border-hairline-soft flex flex-col justify-between gap-6">
+            <div class="flex items-center justify-between gap-4">
+              <span class="type-caption text-ink-muted">{problem.label}</span>
+              <span class="type-micro text-ink-muted">0{index + 1}</span>
+            </div>
+            <p class="type-subhead text-ink leading-snug">{problem.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="type-subhead text-ink mt-10 tablet:mt-12 max-w-[680px]">
+        Each one looks small. Together they cost you time, jobs and cash.
+      </p>
+    </div>
+  </section>
+
+  <!-- What we build (includes Spotlight Card #1: Violet) -->
+  <section id="what-we-build" class="bg-canvas py-20 tablet:py-24 px-5 tablet:px-[30px] border-t border-hairline-soft">
+    <div class="max-w-[1199px] mx-auto">
+      <div class="max-w-[780px] mb-12 tablet:mb-14">
+        <p class="type-caption text-ink-muted mb-3">What we build</p>
+        <h2 class="type-display-xl text-ink">
+          One app, built around the way you already work.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 gap-4 tablet:gap-5">
+        {capabilities.map((cap, idx) => (
+          <div class="bg-surface-1 rounded-xl p-6 tablet:p-7 border border-hairline-soft flex flex-col justify-between gap-8 min-h-[210px]">
+            <div class="flex items-center justify-between">
+              <h3 class="type-display-md text-ink">{cap.title}</h3>
+              <span class="type-micro text-ink-muted">0{idx + 1}</span>
+            </div>
+            <p class="type-body text-ink-muted">{cap.description}</p>
+          </div>
+        ))}
+
+        <!-- Signature Spotlight Card #1 (Violet) -->
+        <div class="spotlight-violet rounded-xxl p-8 flex flex-col justify-between gap-8 min-h-[210px]">
+          <div class="space-y-3">
+            <span class="inline-block rounded-sm bg-white/10 px-2.5 py-1 type-micro text-ink">
+              Start small
+            </span>
+            <p class="type-subhead text-ink">
+              You don’t need all five. Start with the one that hurts most.
+            </p>
+          </div>
+          <div>
+            <Button href={bookingHref} external={externalBooking} variant="translucent">
+              Book a free 20-minute call
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works" class="bg-canvas py-20 tablet:py-24 px-5 tablet:px-[30px] border-t border-hairline-soft">
+    <div class="max-w-[1199px] mx-auto">
+      <div class="flex flex-col tablet:flex-row tablet:items-end justify-between gap-6 mb-12 tablet:mb-14">
+        <div>
+          <p class="type-caption text-ink-muted mb-3">How it works</p>
+          <h2 class="type-display-lg text-ink">From headache to live app.</h2>
+        </div>
+        <p class="type-body text-ink-muted max-w-[380px]">
+          Fixed quote before any build starts. You test a working version early and approve before launch.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-4 gap-4 tablet:gap-5">
+        {steps.map((item) => (
+          <div class="bg-surface-1 rounded-xl p-6 border border-hairline-soft flex flex-col justify-between gap-10">
+            <span class="type-caption text-accent-blue">{item.step}</span>
+            <div class="space-y-2">
+              <h3 class="type-headline text-ink">{item.title}</h3>
+              <p class="type-body text-ink-muted">{item.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section id="proof" class="bg-canvas py-20 tablet:py-24 px-5 tablet:px-[30px] border-t border-hairline-soft">
+    <div class="max-w-[1199px] mx-auto">
+      <div class="max-w-[760px] mb-12">
+        <p class="type-caption text-ink-muted mb-3">Proof</p>
+        <h2 class="type-display-lg text-ink mb-5">
+          Already working in real businesses.
+        </h2>
+        <p class="type-body-lg text-ink-muted leading-relaxed">
+          We’ve built this solution for clients in India, and we’re now bringing it to trade businesses in the UK, Europe, the USA and Canada.
+        </p>
+      </div>
+
+      <div class="bg-surface-1 rounded-xl p-6 tablet:p-8 border border-hairline surface-light-edge">
+        <div class="flex flex-col tablet:flex-row tablet:items-center justify-between gap-4 pb-6 border-b border-hairline-soft">
+          <div>
+            <div class="type-caption text-ink-muted mb-1">Case study</div>
+            <h3 class="type-display-md text-ink">
+              Chakreshwar Swimming Pool
+            </h3>
+          </div>
+
+          <div class="shrink-0">
+            <Button href="#demo-walkthrough" variant="primary" dataAttributes={{ 'data-play-demo': 'true' }}>
+              Watch the 2-minute demo
+            </Button>
+          </div>
+        </div>
+
+        <dl class="divide-y divide-hairline-soft">
+          {caseStudyFields.map((row) => (
+            <div class="py-5 grid grid-cols-1 tablet:grid-cols-12 gap-2 tablet:gap-6 items-baseline">
+              <dt class="tablet:col-span-3 type-body-sm text-ink-muted">{row.label}</dt>
+              <dd class={`tablet:col-span-9 type-body ${row.isQuote ? 'text-ink' : 'text-ink'}`}>
+                {row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <DemoWalkthrough />
+    </div>
+  </section>
+
+  <!-- Why not off-the-shelf software? -->
+  <section id="off-the-shelf" class="bg-canvas py-20 tablet:py-24 px-5 tablet:px-[30px] border-t border-hairline-soft">
+    <div class="max-w-[1199px] mx-auto">
+      <div class="grid grid-cols-1 desktop:grid-cols-12 gap-10 desktop:gap-12 items-start">
+        <div class="desktop:col-span-5">
+          <p class="type-caption text-ink-muted mb-3">Why not off-the-shelf software?</p>
+          <h2 class="type-display-lg text-ink mb-5">
+            Your business shouldn’t have to bend to fit an app.
+          </h2>
+          <p class="type-body-lg text-ink-muted leading-relaxed">
+            Ready-made tools can be a good choice, and if one suits you better, we’ll say so. We’re for firms that pay for features they never use, or still juggle spreadsheets alongside their software.
+          </p>
+        </div>
+
+        <div class="desktop:col-span-7 bg-surface-1 rounded-xl p-6 tablet:p-8 border border-hairline-soft">
+          <div class="grid grid-cols-12 pb-4 border-b border-hairline type-caption text-ink-muted">
+            <div class="col-span-4">Focus</div>
+            <div class="col-span-4 text-ink">UnitScalers</div>
+            <div class="col-span-4">Off-the-shelf</div>
+          </div>
+
+          <div class="divide-y divide-hairline-soft">
+            {comparisonRows.map((row) => (
+              <div class="py-4 grid grid-cols-1 tablet:grid-cols-12 gap-3 tablet:gap-4 items-start">
+                <div class="tablet:col-span-4 type-body-sm text-ink">{row.feature}</div>
+                <div class="tablet:col-span-4 type-body-sm text-ink flex items-start gap-2">
+                  <svg class="w-4 h-4 text-semantic-success shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 01.006 1.414l-7.2 7.25a1 1 0 01-1.42 0l-3.3-3.325a1 1 0 111.42-1.408l2.59 2.61 6.49-6.535a1 1 0 011.414-.006z" clip-rule="evenodd" />
+                  </svg>
+                  <span>{row.custom}</span>
+                </div>
+                <div class="tablet:col-span-4 type-body-sm text-ink-muted">{row.generic}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions owners ask -->
+  <section id="faq" class="bg-canvas py-20 tablet:py-24 px-5 tablet:px-[30px] border-t border-hairline-soft">
+    <div class="max-w-[1199px] mx-auto">
+      <div class="max-w-[720px] mb-10 tablet:mb-12">
+        <p class="type-caption text-ink-muted mb-3">FAQ</p>
+        <h2 class="type-display-lg text-ink">Questions owners ask</h2>
+      </div>
+
+      <FaqAccordion />
+    </div>
+  </section>
+
+  <!-- Final call to action (Spotlight Card #2: Orange/Coral) -->
+  <section class="bg-canvas py-20 tablet:py-24 px-5 tablet:px-[30px]">
+    <div class="max-w-[1199px] mx-auto">
+      <div class="spotlight-orange rounded-xxl p-8 tablet:p-14 flex flex-col tablet:flex-row tablet:items-end justify-between gap-8">
+        <div class="max-w-[660px] space-y-5">
+          <h2 class="type-display-xl text-ink">
+            What’s the one task you’d love to never do again?
+          </h2>
+          <p class="type-subhead text-ink/90">
+            Tell us on a free 20-minute call. We’ll show you how an app could handle it, and if it isn’t worth building, we’ll tell you.
+          </p>
+        </div>
+
+        <div class="shrink-0 flex flex-col items-start tablet:items-end gap-3">
+          <Button href={bookingHref} external={externalBooking} variant="primary">
+            Book my free call
+          </Button>
+          <span class="type-caption text-ink/80">No obligation. No jargon.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

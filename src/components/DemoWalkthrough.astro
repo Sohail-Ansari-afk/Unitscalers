@@ -1,0 +1,198 @@
+---
+import Button from './Button.astro';
+import { SITE_CONFIG, getBookingHref, isExternalBooking } from '../config/site';
+
+const clips = SITE_CONFIG.demoClips;
+const firstClip = clips[0];
+const bookingHref = getBookingHref();
+const externalBooking = isExternalBooking();
+---
+
+<div
+  id="demo-walkthrough"
+  class="mt-6 bg-surface-1 rounded-xl p-4 tablet:p-6 border border-hairline surface-light-edge scroll-mt-20"
+>
+  <div class="flex flex-col desktop:flex-row desktop:items-center justify-between gap-4 pb-5 border-b border-hairline-soft">
+    <div class="space-y-1">
+      <div class="flex items-center gap-2 type-caption text-ink-muted">
+        <span>2-minute demo</span>
+        <span aria-hidden="true">&middot;</span>
+        <span id="demo-active-step">Part {firstClip.step} of 0{clips.length}</span>
+      </div>
+      <h3 id="demo-active-title" class="type-display-md text-ink">
+        {firstClip.title}
+      </h3>
+      <p id="demo-active-summary" class="type-body text-ink-muted max-w-[640px]">
+        {firstClip.summary}
+      </p>
+    </div>
+
+    <div
+      class="flex items-center gap-2 overflow-x-auto pb-1 desktop:pb-0 shrink-0"
+      role="tablist"
+      aria-label="Demo video clips"
+    >
+      {clips.map((clip, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`demo-tab-${clip.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-demo-tab={clip.id}
+          data-demo-index={String(idx)}
+          data-demo-src={clip.src}
+          data-demo-poster={clip.poster}
+          data-demo-title={clip.title}
+          data-demo-summary={clip.summary}
+          data-demo-step={clip.step}
+          class={`rounded-pill px-[14px] py-[8px] min-h-[40px] type-body-sm transition-colors duration-150 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue ${
+            idx === 0 ? 'bg-surface-2 text-ink' : 'bg-canvas text-ink-muted hover:text-ink'
+          }`}
+        >
+          <span class="inline-flex items-center gap-2">
+            <span
+              class={`demo-tab-dot w-1.5 h-1.5 rounded-full transition-colors ${
+                idx === 0 ? 'bg-accent-blue' : 'bg-transparent'
+              }`}
+              aria-hidden="true"
+            />
+            <span>{clip.step} &middot; {clip.title}</span>
+            <span class="type-micro text-ink-muted">{clip.duration}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Video stage -->
+  <div class="mt-5 rounded-lg overflow-hidden bg-canvas border border-hairline-soft">
+    <div class="w-full h-[230px] sm:h-[360px] tablet:h-[460px] desktop:h-[540px] flex items-center justify-center bg-canvas">
+      <video
+        id="demo-video-player"
+        class="w-full h-full object-contain block"
+        src={firstClip.src}
+        poster={firstClip.poster}
+        controls
+        playsinline
+        preload="metadata"
+        aria-label={`App demo video: ${firstClip.title}`}
+      >
+        Your browser does not support embedded video playback.
+      </video>
+    </div>
+  </div>
+
+  <!-- Footer controls -->
+  <div class="mt-4 pt-4 border-t border-hairline-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <p class="type-caption text-ink-muted">
+      Part 1 automatically continues into Part 2 &middot; Illustrative demo data shown.
+    </p>
+    <div class="flex flex-wrap items-center gap-2">
+      <Button id="demo-play-sequence-btn" type="button" variant="secondary">
+        Play walkthrough
+      </Button>
+      <Button href={bookingHref} external={externalBooking} variant="primary">
+        Book a free 20-minute call
+      </Button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const video = document.getElementById('demo-video-player') as HTMLVideoElement | null;
+  const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-demo-tab]'));
+  const titleEl = document.getElementById('demo-active-title');
+  const summaryEl = document.getElementById('demo-active-summary');
+  const stepEl = document.getElementById('demo-active-step');
+  const walkthroughBox = document.getElementById('demo-walkthrough');
+  const playSequenceBtn = document.getElementById('demo-play-sequence-btn');
+  const externalTriggers = document.querySelectorAll('[data-play-demo]');
+
+  let activeIndex = 0;
+
+  function loadClip(index: number, autoPlay: boolean) {
+    const targetBtn = tabButtons[index];
+    if (!targetBtn || !video) return;
+
+    activeIndex = index;
+    const src = targetBtn.dataset.demoSrc ?? '';
+    const poster = targetBtn.dataset.demoPoster ?? '';
+    const title = targetBtn.dataset.demoTitle ?? '';
+    const summary = targetBtn.dataset.demoSummary ?? '';
+    const step = targetBtn.dataset.demoStep ?? '01';
+
+    tabButtons.forEach((btn, idx) => {
+      const selected = idx === index;
+      btn.setAttribute('aria-selected', String(selected));
+      btn.classList.toggle('bg-surface-2', selected);
+      btn.classList.toggle('text-ink', selected);
+      btn.classList.toggle('bg-canvas', !selected);
+      btn.classList.toggle('text-ink-muted', !selected);
+
+      const dot = btn.querySelector('.demo-tab-dot');
+      if (dot) {
+        dot.classList.toggle('bg-accent-blue', selected);
+        dot.classList.toggle('bg-transparent', !selected);
+      }
+    });
+
+    if (titleEl) titleEl.textContent = title;
+    if (summaryEl) summaryEl.textContent = summary;
+    if (stepEl) stepEl.textContent = `Part ${step} of 0${tabButtons.length}`;
+
+    if (video.getAttribute('src') !== src) {
+      video.setAttribute('src', src);
+      video.setAttribute('poster', poster);
+      video.setAttribute('aria-label', `App demo video: ${title}`);
+      video.load();
+    }
+
+    if (autoPlay) {
+      video.currentTime = 0;
+      void video.play().catch(() => {
+        /* ignore autoplay blocks if user didn't initiate directly */
+      });
+    }
+  }
+
+  tabButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      loadClip(idx, true);
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      let nextIdx = idx;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+      else return;
+
+      e.preventDefault();
+      loadClip(nextIdx, false);
+      tabButtons[nextIdx]?.focus();
+    });
+  });
+
+  // Auto-advance seamlessly from Part 1 to Part 2
+  video?.addEventListener('ended', () => {
+    if (activeIndex < tabButtons.length - 1) {
+      loadClip(activeIndex + 1, true);
+    }
+  });
+
+  function startWalkthroughFromTop() {
+    walkthroughBox?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    loadClip(0, true);
+    video?.focus({ preventScroll: true });
+  }
+
+  playSequenceBtn?.addEventListener('click', () => {
+    loadClip(0, true);
+  });
+
+  externalTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      startWalkthroughFromTop();
+    });
+  });
+</script>

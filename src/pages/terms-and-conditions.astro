@@ -1,0 +1,57 @@
+---
+import LegalLayout from '../components/LegalLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<LegalLayout
+  title="Terms & Conditions | UnitScalers"
+  description="Terms and conditions for business customers engaging UnitScalers."
+  heading="Terms and conditions"
+  lastUpdated="13 December 2026"
+>
+  <ol class="space-y-5 list-decimal pl-5">
+    <li>
+      <strong class="text-ink">Who we are.</strong> These terms apply between you, a business customer, and <span class="placeholder-chip">[legal name]</span> trading as UnitScalers.
+    </li>
+    <li>
+      <strong class="text-ink">Services.</strong> Your written proposal sets out the features, price and timeline. If it conflicts with these terms, the proposal applies.
+    </li>
+    <li>
+      <strong class="text-ink">Your part.</strong> You give us timely information, access and feedback, and confirm you have the right to share any data and materials.
+    </li>
+    <li>
+      <strong class="text-ink">Payment.</strong> 50% before work starts and 50% before launch, unless the proposal says otherwise. Taxes and third-party charges are extra where stated.
+    </li>
+    <li>
+      <strong class="text-ink">Changes.</strong> New features are quoted separately and start once you approve them.
+    </li>
+    <li>
+      <strong class="text-ink">Maintenance.</strong> The monthly plan covers what your proposal lists. Either side may cancel with 30 days’ written notice.
+    </li>
+    <li id="ownership">
+      <strong class="text-ink">Ownership.</strong> Once paid in full, you own the custom work made for you. We keep our existing tools and reusable code, and license them to you for use in your app. Third-party software keeps its own terms.
+    </li>
+    <li>
+      <strong class="text-ink">AI features.</strong> AI output can be wrong. Check important quotes, invoices and customer messages before relying on them.
+    </li>
+    <li>
+      <strong class="text-ink">Fixes.</strong> We fix faults reported within 30 days of launch at no extra cost, unless caused by changes made by others. We do not promise uninterrupted service or specific business results.
+    </li>
+    <li>
+      <strong class="text-ink">Confidentiality.</strong> Each side keeps the other’s private information confidential.
+    </li>
+    <li>
+      <strong class="text-ink">Liability.</strong> To the extent the law allows, neither side is liable for indirect losses or lost profit. Our total liability is limited to the fees you paid in the previous 12 months. Nothing limits liability that cannot legally be limited.
+    </li>
+    <li>
+      <strong class="text-ink">Ending the agreement.</strong> Either side may end it if the other seriously breaches it and does not fix this within 14 days. You pay for work done up to that date.
+    </li>
+    <li>
+      <strong class="text-ink">Law and disputes.</strong> We first try to resolve disputes by discussion. These terms are governed by the law of <span class="placeholder-chip">[country]</span>, and its courts have jurisdiction.
+    </li>
+    <li>
+      <strong class="text-ink">Contact.</strong> <a href={`mailto:${SITE_CONFIG.email}`} class="link-signal">{SITE_CONFIG.email}</a>
+    </li>
+  </ol>
+</LegalLayout>
+

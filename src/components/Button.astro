@@ -1,0 +1,62 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'translucent';
+  type?: 'button' | 'submit' | 'reset';
+  external?: boolean;
+  class?: string;
+  id?: string;
+  ariaLabel?: string;
+  dataAttributes?: Record<string, string>;
+}
+
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  external = false,
+  class: className = '',
+  id,
+  ariaLabel,
+  dataAttributes = {},
+} = Astro.props;
+
+const baseStyles =
+  'inline-flex items-center justify-center gap-2 font-sans text-[14px] font-medium leading-none tracking-[-0.14px] transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-canvas cursor-pointer whitespace-nowrap';
+
+const variantStyles: Record<NonNullable<Props['variant']>, string> = {
+  primary:
+    'bg-primary text-on-primary rounded-pill px-[16px] py-[10px] min-h-[44px] hover:bg-primary/90',
+  secondary:
+    'bg-surface-1 text-ink rounded-pill px-[16px] py-[10px] min-h-[44px] hover:bg-surface-2',
+  translucent:
+    'bg-surface-2/85 backdrop-blur-md text-ink rounded-xxl px-[14px] py-[8px] min-h-[40px] hover:bg-surface-2 border border-white/10',
+};
+
+const classes = `${baseStyles} ${variantStyles[variant]} ${className}`.trim();
+---
+
+{href ? (
+  <a
+    id={id}
+    href={href}
+    class={classes}
+    aria-label={ariaLabel}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+    {...dataAttributes}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    id={id}
+    type={type}
+    class={classes}
+    aria-label={ariaLabel}
+    {...dataAttributes}
+  >
+    <slot />
+  </button>
+)}
+

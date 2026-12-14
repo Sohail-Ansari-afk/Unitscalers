@@ -1,0 +1,76 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { SITE_CONFIG, getBookingHref, isExternalBooking } from '../config/site';
+
+const bookingHref = getBookingHref();
+const externalBooking = isExternalBooking();
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-canvas border-t border-hairline-soft py-16 px-5 tablet:px-8">
+  <div class="max-w-[1199px] mx-auto">
+    <div class="grid grid-cols-1 tablet:grid-cols-12 gap-10 pb-12 border-b border-hairline-soft">
+      <div class="tablet:col-span-4 space-y-4">
+        <BrandLogo />
+        <p class="type-caption text-ink-muted max-w-[280px] leading-relaxed">
+          Simple web and mobile apps for plumbing, HVAC, electrical, cleaning and landscaping firms.
+        </p>
+        <p class="type-caption">
+          <a href={`mailto:${SITE_CONFIG.email}`} class="link-signal">{SITE_CONFIG.email}</a>
+        </p>
+      </div>
+
+      <div class="tablet:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
+        <div>
+          <div class="type-caption text-ink mb-3">Product</div>
+          <ul class="space-y-2.5 type-caption text-ink-muted">
+            <li><a href="/#the-problem" class="hover:text-ink transition-colors">The problem</a></li>
+            <li><a href="/#what-we-build" class="hover:text-ink transition-colors">What we build</a></li>
+            <li><a href="/#how-it-works" class="hover:text-ink transition-colors">How it works</a></li>
+            <li><a href="/#proof" class="hover:text-ink transition-colors">Proof</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="type-caption text-ink mb-3">Details</div>
+          <ul class="space-y-2.5 type-caption text-ink-muted">
+            <li><a href="/#off-the-shelf" class="hover:text-ink transition-colors">Why custom</a></li>
+            <li><a href="/#faq" class="hover:text-ink transition-colors">Questions</a></li>
+            <li>
+              <a
+                href={bookingHref}
+                target={externalBooking ? '_blank' : undefined}
+                rel={externalBooking ? 'noopener noreferrer' : undefined}
+                class="hover:text-ink transition-colors"
+              >
+                Book 20-min call
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="type-caption text-ink mb-3">Company</div>
+          <ul class="space-y-2.5 type-caption text-ink-muted">
+            <li><a href="/about" class="hover:text-ink transition-colors">About us</a></li>
+            <li><a href="/contact" class="hover:text-ink transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="type-caption text-ink mb-3">Legal</div>
+          <ul class="space-y-2.5 type-caption text-ink-muted">
+            <li><a href="/privacy-policy" class="hover:text-ink transition-colors">Privacy policy</a></li>
+            <li><a href="/terms-and-conditions" class="hover:text-ink transition-colors">Terms &amp; conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 type-micro text-ink-muted">
+      <p>&copy; {currentYear} {SITE_CONFIG.brandName}. Built for trade and service businesses.</p>
+      <p>India &middot; UK &middot; Europe &middot; USA &middot; Canada</p>
+    </div>
+  </div>
+</footer>
+
