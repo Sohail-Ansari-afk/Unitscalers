@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout
+  title="Page Not Found | UnitScalers"
+  description="The page you are looking for could not be found."
+  noindex={true}
+>
+  <section class="bg-canvas py-24 tablet:py-32 px-5 tablet:px-[30px]">
+    <div class="max-w-[780px] mx-auto text-center space-y-6">
+      <p class="type-caption text-ink-muted">404</p>
+      <h1 class="type-display-xl text-ink">Page not found.</h1>
+      <p class="type-body-lg text-ink-muted max-w-md mx-auto">
+        The page you’re looking for doesn’t exist or may have moved.
+      </p>
+      <div class="pt-2">
+        <Button href="/" variant="primary">Back to home</Button>
+      </div>
+    </div>
+  </section>
+</Layout>
+

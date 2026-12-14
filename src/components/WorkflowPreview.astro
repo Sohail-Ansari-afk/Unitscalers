@@ -1,0 +1,249 @@
+---
+const modules = [
+  {
+    id: 'enquiries',
+    label: 'Enquiries',
+    summary: 'Every lead captured in one place, with an instant reply.',
+    statusBadge: 'Instant reply active',
+    screenTitle: 'Incoming enquiry inbox',
+    items: [
+      {
+        title: 'Missed call / web enquiry logged',
+        meta: 'Captured automatically · Single queue',
+        detail: 'Instant confirmation sent so the customer knows you received it.',
+      },
+      {
+        title: 'Details saved with zero re-typing',
+        meta: 'Contact + job note ready',
+        detail: 'Ready to convert straight into a quote from your phone.',
+      },
+    ],
+  },
+  {
+    id: 'quotes',
+    label: 'Quotes',
+    summary: 'Create and send them from your phone, with automatic follow-ups.',
+    statusBadge: 'Follow-ups automatic',
+    screenTitle: 'Mobile quote builder',
+    items: [
+      {
+        title: 'Quote drafted on site in minutes',
+        meta: 'Sent by link / email / text',
+        detail: 'Line items, clear price, and one-tap approval for the customer.',
+      },
+      {
+        title: 'Gentle follow-up scheduled',
+        meta: 'No forgotten callbacks',
+        detail: 'Unanswered quotes receive polite reminders without you remembering.',
+      },
+    ],
+  },
+  {
+    id: 'scheduling',
+    label: 'Scheduling',
+    summary: 'Everyone sees who is going where, and when.',
+    statusBadge: 'Live team board',
+    screenTitle: 'Shared job schedule',
+    items: [
+      {
+        title: 'One clear daily view per crew',
+        meta: 'No scattered notebooks or spreadsheets',
+        detail: 'Assign jobs, timeslots, and addresses so nobody rings asking where to go.',
+      },
+      {
+        title: 'Schedule changes update everyone',
+        meta: 'Synced across phone & desktop',
+        detail: 'Office and field team stay aligned when a job runs long.',
+      },
+    ],
+  },
+  {
+    id: 'updates',
+    label: 'Job updates',
+    summary: 'Photos and notes from site, with no chasing calls.',
+    statusBadge: 'Field notes synced',
+    screenTitle: 'On-site job log',
+    items: [
+      {
+        title: 'Before & after photos attached to job',
+        meta: 'Uploaded straight from mobile',
+        detail: 'Every photo, measurement, and note stays tied to the customer record.',
+      },
+      {
+        title: 'Clear handoff to the office',
+        meta: 'Zero end-of-day phone tag',
+        detail: 'Know what was completed and what needs parts without chasing calls.',
+      },
+    ],
+  },
+  {
+    id: 'invoicing',
+    label: 'Invoicing',
+    summary: 'Send the invoice when the job ends, with polite payment reminders.',
+    statusBadge: 'Same-day billing',
+    screenTitle: 'Post-job invoicing',
+    items: [
+      {
+        title: 'Turn finished job into an invoice',
+        meta: 'Sent immediately — not on Sunday night',
+        detail: 'Approved quote details flow directly into the final invoice.',
+      },
+      {
+        title: 'Polite automatic payment nudges',
+        meta: 'Better cash flow, less awkward chasing',
+        detail: 'Friendly reminders follow up on overdue invoices on schedule.',
+      },
+    ],
+  },
+] as const;
+
+const trades = ['Plumbing', 'HVAC', 'Electrical', 'Cleaning', 'Landscaping'] as const;
+---
+
+<div class="bg-surface-1 rounded-xl p-4 tablet:p-5 surface-light-edge border border-white/[0.08]">
+  <!-- Top browser / app bar -->
+  <div class="flex flex-col tablet:flex-row tablet:items-center justify-between gap-4 pb-4 border-b border-hairline-soft">
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 tablet:pb-0" role="tablist" aria-label="App capabilities">
+      {modules.map((mod, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${mod.id}`}
+          aria-controls={`panel-${mod.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-workflow-tab={mod.id}
+          class={`workflow-tab rounded-pill px-[14px] py-[8px] min-h-[40px] type-body-sm transition-colors duration-150 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue ${
+            idx === 0
+              ? 'bg-surface-2 text-ink'
+              : 'bg-canvas text-ink-muted hover:text-ink'
+          }`}
+        >
+          <span class="inline-flex items-center gap-2">
+            <span
+              class={`workflow-dot w-1.5 h-1.5 rounded-full transition-colors ${
+                idx === 0 ? 'bg-accent-blue' : 'bg-transparent'
+              }`}
+              aria-hidden="true"
+            />
+            {mod.label}
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <div class="hidden desktop:flex items-center gap-1.5">
+      {trades.map((trade) => (
+        <span class="rounded-sm bg-canvas border border-hairline-soft px-2 py-1 type-micro text-ink-muted">
+          {trade}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Tab panels -->
+  <div class="pt-4">
+    {modules.map((mod, idx) => (
+      <div
+        role="tabpanel"
+        id={`panel-${mod.id}`}
+        aria-labelledby={`tab-${mod.id}`}
+        data-workflow-panel={mod.id}
+        class={idx === 0 ? 'block' : 'hidden'}
+      >
+        <div class="grid grid-cols-1 tablet:grid-cols-12 gap-4 items-stretch">
+          <!-- Left narrative summary tile -->
+          <div class="tablet:col-span-5 bg-canvas rounded-lg p-5 tablet:p-6 border border-hairline-soft flex flex-col justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-sm bg-surface-2 px-2.5 py-1 type-micro text-ink-muted mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-semantic-success" aria-hidden="true" />
+                {mod.statusBadge}
+              </div>
+              <h3 class="type-display-md text-ink mb-2">{mod.label}</h3>
+              <p class="type-body text-ink-muted">{mod.summary}</p>
+            </div>
+
+            <div class="pt-4 border-t border-hairline-soft flex items-center justify-between type-caption text-ink-muted">
+              <span>Example workflow screen</span>
+              <span class="text-ink">Web &amp; mobile</span>
+            </div>
+          </div>
+
+          <!-- Right interactive app screen preview -->
+          <div class="tablet:col-span-7 bg-canvas rounded-lg p-5 tablet:p-6 border border-hairline-soft">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-hairline-soft">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-surface-2" aria-hidden="true" />
+                <span class="w-2.5 h-2.5 rounded-full bg-surface-2" aria-hidden="true" />
+                <span class="type-caption text-ink ml-1">{mod.screenTitle}</span>
+              </div>
+              <span class="type-micro text-ink-muted">Preview</span>
+            </div>
+
+            <div class="space-y-3">
+              {mod.items.map((item) => (
+                <div class="bg-surface-1 rounded-md p-4 border border-hairline-soft">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <span class="type-body-sm text-ink">{item.title}</span>
+                    <span class="type-micro text-accent-blue">{item.meta}</span>
+                  </div>
+                  <p class="type-caption text-ink-muted">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-workflow-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-workflow-panel]'));
+
+  function selectTab(targetId: string) {
+    tabs.forEach((tab) => {
+      const isSelected = tab.dataset.workflowTab === targetId;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.classList.toggle('bg-surface-2', isSelected);
+      tab.classList.toggle('text-ink', isSelected);
+      tab.classList.toggle('bg-canvas', !isSelected);
+      tab.classList.toggle('text-ink-muted', !isSelected);
+
+      const dot = tab.querySelector('.workflow-dot');
+      if (dot) {
+        dot.classList.toggle('bg-accent-blue', isSelected);
+        dot.classList.toggle('bg-transparent', !isSelected);
+      }
+    });
+
+    panels.forEach((panel) => {
+      const isMatch = panel.dataset.workflowPanel === targetId;
+      panel.classList.toggle('hidden', !isMatch);
+      panel.classList.toggle('block', isMatch);
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.dataset.workflowTab;
+      if (targetId) selectTab(targetId);
+    });
+
+    tab.addEventListener('keydown', (e) => {
+      let nextIndex = index;
+      if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else return;
+
+      e.preventDefault();
+      const nextTab = tabs[nextIndex];
+      const targetId = nextTab?.dataset.workflowTab;
+      if (nextTab && targetId) {
+        selectTab(targetId);
+        nextTab.focus();
+      }
+    });
+  });
+</script>
+

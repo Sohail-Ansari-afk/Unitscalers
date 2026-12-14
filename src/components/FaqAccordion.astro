@@ -1,0 +1,94 @@
+---
+interface FaqPart {
+  text?: string;
+  placeholder?: string;
+}
+
+interface FaqItem {
+  question: string;
+  parts: FaqPart[];
+  linkText?: string;
+  linkHref?: string;
+}
+
+const faqs: FaqItem[] = [
+  {
+    question: 'I’m not good with tech. Will I cope?',
+    parts: [{ text: 'If you can send a text, you can use it. We train your team too.' }],
+  },
+  {
+    question: 'How much does it cost?',
+    parts: [
+      { text: 'Builds start from ' },
+      { placeholder: '[price]' },
+      { text: ', plus ' },
+      { placeholder: '[monthly fee]' },
+      { text: ' for hosting and support. You get a fixed quote first.' },
+    ],
+  },
+  {
+    question: 'How long does it take?',
+    parts: [
+      { text: 'A first version is usually ready in ' },
+      { placeholder: '[number]' },
+      { text: ' weeks.' },
+    ],
+  },
+  {
+    question: 'You’re based in India. How will we work together?',
+    parts: [
+      { text: 'By video call and ' },
+      { placeholder: '[WhatsApp or email]' },
+      { text: ', during agreed hours in your time zone. You’ll have one named contact.' },
+    ],
+  },
+  {
+    question: 'Who owns the app and the data?',
+    parts: [{ placeholder: '[State your ownership, data storage and cancellation terms.]' }],
+    linkText: 'See draft ownership terms',
+    linkHref: '/terms-and-conditions#ownership',
+  },
+  {
+    question: 'Will it replace my office staff?',
+    parts: [{ text: 'It takes the repetitive work off them, so they have more time for customers.' }],
+  },
+];
+---
+
+<div class="divide-y divide-hairline-soft border-t border-b border-hairline-soft">
+  {faqs.map((item) => (
+    <details class="group bg-canvas rounded-md transition-colors">
+      <summary class="flex items-center justify-between gap-6 p-6 min-h-[68px] cursor-pointer list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded-md">
+        <span class="type-body-lg text-ink font-medium">{item.question}</span>
+        <span
+          class="w-9 h-9 rounded-full bg-surface-1 text-ink inline-flex items-center justify-center shrink-0 transition-transform duration-200 group-open:rotate-45 group-hover:bg-surface-2"
+          aria-hidden="true"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </span>
+      </summary>
+
+      <div class="px-6 pb-6 pt-0 type-body text-ink-muted max-w-2xl leading-relaxed space-y-2">
+        <p>
+          {item.parts.map((part) =>
+            part.placeholder ? (
+              <span class="placeholder-chip">{part.placeholder}</span>
+            ) : (
+              part.text
+            )
+          )}
+        </p>
+        {item.linkHref && item.linkText && (
+          <p>
+            <a href={item.linkHref} class="link-signal type-caption">
+              {item.linkText} &rarr;
+            </a>
+          </p>
+        )}
+      </div>
+    </details>
+  ))}
+</div>
+

@@ -1,0 +1,72 @@
+---
+import LegalLayout from '../components/LegalLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<LegalLayout
+  title="Privacy Policy | UnitScalers"
+  description="Read how UnitScalers collects, uses, and protects personal data."
+  heading="Privacy policy"
+  lastUpdated="13 December 2026"
+>
+  <section class="space-y-3">
+    <h2 class="type-headline text-ink">Who we are</h2>
+    <p>
+      UnitScalers is run by <span class="placeholder-chip">[legal name]</span>, <span class="placeholder-chip">[business address]</span>, India. We are responsible for the personal data described here. Contact: <a href={`mailto:${SITE_CONFIG.email}`} class="link-signal">{SITE_CONFIG.email}</a>. <span class="placeholder-chip">[UK/EU representative, if required]</span>
+    </p>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="type-headline text-ink">What we collect and why</h2>
+    <ul class="space-y-3 list-disc pl-5">
+      <li>
+        <strong class="text-ink">Enquiries and calls</strong> (name, business, contact details, what you tell us): to reply and prepare a proposal. Basis: steps before a contract, or our legitimate interests.
+      </li>
+      <li>
+        <strong class="text-ink">Clients</strong> (contact, project and billing details): to deliver and bill our services. Basis: contract and legal duties.
+      </li>
+      <li>
+        <strong class="text-ink">Business outreach</strong> (name, role, business email and company details from websites and public registers): to tell relevant businesses about our services. Basis: legitimate interests, or consent where the law requires it. You can opt out at any time.
+      </li>
+      <li>
+        <strong class="text-ink">Website use</strong> (IP address, device and pages viewed): to run and secure the site. Basis: legitimate interests. We ask consent for cookies where required.
+      </li>
+    </ul>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="type-headline text-ink">Data inside client apps</h2>
+    <p>
+      When we handle your customers’ data in an app we build or support, you control that data and we act only on your instructions, under a data processing agreement.
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="type-headline text-ink">Sharing and transfers</h2>
+    <p>
+      We share data with providers that help us operate, such as hosting, email, payment and AI services: <span class="placeholder-chip">[list providers]</span>. We do not sell personal data. Data may be processed in India and other countries. Where required, we use approved safeguards such as standard contractual clauses.
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="type-headline text-ink">How long we keep it</h2>
+    <p>
+      Enquiries and outreach data: <span class="placeholder-chip">[12 months]</span> after last contact. Client records: <span class="placeholder-chip">[6 years]</span>, or as the law requires. If you opt out, we keep the minimum needed to avoid contacting you again.
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="type-headline text-ink">Your rights</h2>
+    <p>
+      Depending on where you live, you can ask to see, correct, delete, restrict or receive your data, object to its use, or withdraw consent. Email <a href={`mailto:${SITE_CONFIG.email}`} class="link-signal">{SITE_CONFIG.email}</a>.
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="type-headline text-ink">Complaints</h2>
+    <p>
+      Email <a href={`mailto:${SITE_CONFIG.email}`} class="link-signal">{SITE_CONFIG.email}</a>. We will acknowledge your complaint within 30 days, look into it without undue delay and tell you the outcome. You can also complain to your data protection regulator, such as the Information Commissioner’s Office in the UK.
+    </p>
+  </section>
+</LegalLayout>
+

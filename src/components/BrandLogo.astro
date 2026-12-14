@@ -1,0 +1,30 @@
+---
+import { SITE_CONFIG } from '../config/site';
+
+interface Props {
+  href?: string;
+  size?: 'sm' | 'md';
+}
+
+const { href = '/', size = 'md' } = Astro.props;
+const iconSize = size === 'sm' ? 'w-6 h-6' : 'w-7 h-7';
+const textSize = size === 'sm' ? 'text-[15px]' : 'text-[17px]';
+---
+
+<a
+  href={href}
+  class="inline-flex items-center gap-2.5 text-ink hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue rounded-sm"
+  aria-label={`${SITE_CONFIG.brandName} home`}
+>
+  <img
+    src="/favicon-96x96.png"
+    alt=""
+    width="28"
+    height="28"
+    class={`${iconSize} rounded-[6px] shrink-0 object-cover`}
+  />
+  <span class={`font-display font-semibold tracking-[-0.03em] leading-none ${textSize}`}>
+    {SITE_CONFIG.brandName}
+  </span>
+</a>
+
