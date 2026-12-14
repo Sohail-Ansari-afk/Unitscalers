@@ -23,9 +23,5 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# VS Code & IDE settings
-.vscode/
-.mcp.json
-
-# Cloudflare Wrangler cache
-.wrangler/
+# package lock (not committed — see git history note)
+package-lock.json

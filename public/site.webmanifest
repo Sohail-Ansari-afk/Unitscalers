@@ -1,7 +1,6 @@
 {
-  "name": "UnitScalers",
-  "short_name": "UnitScalers",
-  "description": "LinkedIn Growth, Run Like Performance Marketing.",
+  "name": "MyWebSite",
+  "short_name": "MySite",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -16,8 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#171717",
+  "theme_color": "#ffffff",
   "background_color": "#ffffff",
-  "display": "standalone",
-  "start_url": "/"
+  "display": "standalone"
 }
