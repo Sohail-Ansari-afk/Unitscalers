@@ -28,26 +28,44 @@ const problems = [
   },
 ] as const;
 
-const capabilities = [
+const serviceColumns = [
   {
-    title: 'Enquiries',
-    description: 'Every lead captured in one place, with an instant reply.',
+    group: 'Never miss a lead',
+    step: '01',
+    items: [
+      {
+        title: 'Instant missed-call replies',
+        description: 'The customer gets a reply straight away and you get their details.',
+      },
+      {
+        title: 'Quote-form alerts',
+        description: 'When someone fills in your website form, you get a text or WhatsApp at once and they get a confirmation.',
+      },
+    ],
   },
   {
-    title: 'Quotes',
-    description: 'Create and send them from your phone, with automatic follow-ups.',
+    group: 'Win the job',
+    step: '02',
+    items: [
+      {
+        title: 'Automatic quote follow-ups',
+        description: 'Polite reminders go out for unanswered quotes.',
+      },
+    ],
   },
   {
-    title: 'Scheduling',
-    description: 'Everyone sees who is going where, and when.',
-  },
-  {
-    title: 'Job updates',
-    description: 'Photos and notes from site, with no chasing calls.',
-  },
-  {
-    title: 'Invoicing',
-    description: 'Send the invoice when the job ends, with polite payment reminders.',
+    group: 'Get found and trusted',
+    step: '03',
+    items: [
+      {
+        title: 'Review requests',
+        description: 'Happy customers are asked for a Google review after each job.',
+      },
+      {
+        title: 'Google profile and local SEO',
+        description: 'We fix your Google Business Profile and add local pages, so nearby customers can find you. We can’t promise rankings.',
+      },
+    ],
   },
 ] as const;
 
@@ -117,8 +135,8 @@ const comparisonRows = [
 ---
 
 <Layout
-  title="UnitScalers | Less admin. More paid jobs."
-  description="We build simple web and mobile apps for plumbing, HVAC, electrical, cleaning and landscaping firms. Quotes, follow-ups, scheduling and invoices handled."
+  title="UnitScalers | AI automations and local SEO for trade businesses"
+  description="We set up AI automations for plumbing, HVAC, electrical, cleaning and landscaping firms. Missed-call replies, enquiry alerts, quote follow-ups, review requests and local SEO."
 >
   <!-- Hero -->
   <section class="bg-canvas pt-16 pb-20 tablet:pt-24 tablet:pb-24 px-5 tablet:px-[30px]">
@@ -132,8 +150,8 @@ const comparisonRows = [
           Less admin.<br />More paid jobs.
         </h1>
 
-        <p class="type-body-lg text-ink-muted max-w-[650px] mx-auto mb-9 leading-relaxed">
-          We build simple web and mobile apps for plumbing, HVAC, electrical, cleaning and landscaping firms. They handle the quotes, follow-ups, scheduling and invoices that eat your evenings.
+        <p class="type-body-lg text-ink-muted max-w-[680px] mx-auto mb-9 leading-relaxed">
+          We set up AI automations for plumbing, HVAC, electrical, cleaning and landscaping firms. They reply to missed calls, alert you to new enquiries, chase quotes, ask for reviews and help local customers find you.
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
@@ -194,32 +212,42 @@ const comparisonRows = [
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 gap-4 tablet:gap-5">
-        {capabilities.map((cap, idx) => (
-          <div class="bg-surface-1 rounded-xl p-6 tablet:p-7 border border-hairline-soft flex flex-col justify-between gap-8 min-h-[210px]">
-            <div class="flex items-center justify-between">
-              <h3 class="type-display-md text-ink">{cap.title}</h3>
-              <span class="type-micro text-ink-muted">0{idx + 1}</span>
+      <div class="grid grid-cols-1 desktop:grid-cols-3 gap-4 tablet:gap-5 items-stretch">
+        {serviceColumns.map((col) => (
+          <div class="bg-surface-1 rounded-xl p-6 tablet:p-7 border border-hairline-soft flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-hairline-soft">
+                <h3 class="type-headline text-ink">{col.group}</h3>
+                <span class="type-micro text-accent-blue">{col.step}</span>
+              </div>
+
+              <ul class="space-y-5">
+                {col.items.map((item) => (
+                  <li class="space-y-1.5">
+                    <div class="type-body-sm text-ink font-medium">{item.title}</div>
+                    <p class="type-body text-ink-muted leading-relaxed">{item.description}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p class="type-body text-ink-muted">{cap.description}</p>
           </div>
         ))}
+      </div>
 
-        <!-- Signature Spotlight Card #1 (Violet) -->
-        <div class="spotlight-violet rounded-xxl p-8 flex flex-col justify-between gap-8 min-h-[210px]">
-          <div class="space-y-3">
-            <span class="inline-block rounded-sm bg-white/10 px-2.5 py-1 type-micro text-ink">
-              Start small
-            </span>
-            <p class="type-subhead text-ink">
-              You don’t need all five. Start with the one that hurts most.
-            </p>
-          </div>
-          <div>
-            <Button href={bookingHref} external={externalBooking} variant="translucent">
-              Book a free 20-minute call
-            </Button>
-          </div>
+      <!-- Signature Spotlight Card #1 (Violet) -->
+      <div class="mt-4 tablet:mt-5 spotlight-violet rounded-xxl p-8 flex flex-col tablet:flex-row tablet:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-[640px]">
+          <span class="inline-block rounded-sm bg-white/10 px-2.5 py-1 type-micro text-ink">
+            Start small
+          </span>
+          <p class="type-subhead text-ink">
+            You don’t need all five. Start with the one that hurts most.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <Button href={bookingHref} external={externalBooking} variant="translucent">
+            Book a free 20-minute call
+          </Button>
         </div>
       </div>
     </div>
